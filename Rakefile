@@ -1,10 +1,9 @@
 require 'bundler/gem_tasks'
 
-task :default => :test
-
-mock = ENV['FOG_MOCK'] || 'true'
+desc 'Run the Shindo test suite (mocked by default; set FOG_MOCK=false to run against a real Cloudstack)'
 task :test do
-  Bundler.with_clean_env do
-    sh("export FOG_MOCK=#{mock} && bundle exec shindont")
-  end
+  ENV['FOG_MOCK'] ||= 'true'
+  ruby '-S', 'shindont'
 end
+
+task :default => :test
